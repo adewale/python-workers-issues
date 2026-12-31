@@ -5,7 +5,8 @@ description = "Python Workers bug: httpx silently drops outbound HTTP request he
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "httpx>=0.28.0",
+    # Match the Pyodide jsfetch transport used by this reproduction.
+    "httpx==0.28.1",
 ]
 
 [dependency-groups]

@@ -23,6 +23,12 @@ Please make sure your request has a User-Agent header.
 
 ## Reproduction
 
+This example pins `httpx==0.28.1` because pywrangler resolves the Worker
+dependencies separately from the local uv environment. With 0.29.0 it
+selected the socket transport, which raised `NotImplementedError` in
+Pyodide before the request reached the echo server. Version 0.28.1 uses
+the `jsfetch` transport whose header handling this example tests.
+
 ```bash
 cd 3-httpx-headers
 uv sync
